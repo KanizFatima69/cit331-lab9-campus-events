@@ -110,3 +110,8 @@ require __DIR__ . "/includes/header.php";
   <?php endif; ?>
 </table>
 <?php require __DIR__ . "/includes/footer.php"; ?>
+
+<form method="post" action="delete.php" onsubmit="return confirm('Delete this event?');">
+          <input type="hidden" name="id" value="<?= (int) $ev["id"] ?>">
+          <button type="submit" class="danger">Delete</button>
+        </form>
