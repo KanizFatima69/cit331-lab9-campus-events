@@ -29,15 +29,21 @@ unset($event["tags"][1]);
 <p>Has "seats"? <?= array_key_exists("seats", $event) ? "yes" : "no" ?> · missing key with default: <?= e($event["room"] ?? "none") ?></p>
 
 <?php
-$event = ["title" => "HTML Bootcamp", "seats" => 40, "tags" => ["web", "html", "css"]];
-$event["place"] = "Lab 2";
-unset($event["tags"][1]);
+$events = [
+    ["id" => 1, "title" => "HTML and CSS Bootcamp", "category" => "Workshop", "seats" => 40],
+    ["id" => 2, "title" => "JavaScript in the Browser", "category" => "Workshop", "seats" => 30],
+    ["id" => 3, "title" => "Careers in Web Development", "category" => "Talk", "seats" => 120],
+    ["id" => 4, "title" => "Hack the Campus", "category" => "Competition", "seats" => 60],
+    ["id" => 5, "title" => "Portfolio Showdown", "category" => "Competition", "seats" => 50],
+];
 ?>
-<h3>2. Associative arrays</h3>
-<?php foreach ($event as $key => $value): ?>
-  <p><strong><?= e($key) ?>:</strong> <?= is_array($value) ? e(implode(", ", $value)) : e((string) $value) ?></p>
-<?php endforeach; ?>
-<p>Has "seats"? <?= array_key_exists("seats", $event) ? "yes" : "no" ?> · missing key with default: <?= e($event["room"] ?? "none") ?></p>
+<h3>3. An array of records</h3>
+<table>
+  <tr><th>ID</th><th>Title</th><th>Category</th><th>Seats</th></tr>
+  <?php foreach ($events as $ev): ?>
+    <tr><td><?= $ev["id"] ?></td><td><?= e($ev["title"]) ?></td><td><?= e($ev["category"]) ?></td><td><?= $ev["seats"] ?></td></tr>
+  <?php endforeach; ?>
+</table>
 
 <?php
 $titles = array_column($events, "title");
@@ -85,3 +91,5 @@ sort($all);
   <li>spread and sort: <?= e(implode(" | ", $all)) ?></li>
   <li>Words in a sentence: <?= str_word_count("PHP arrays are very useful") ?></li>
 </ul>
+
+<?php require __DIR__ . "/includes/footer.php"; ?>
